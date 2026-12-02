@@ -1,69 +1,181 @@
+# 🏡 House Price Prediction Using Machine Learning
 
-House Price Prediction Web App
+## 📌 Project Overview
 
-A full-stack machine learning web application built with Flask, scikit-learn, HTML, and CSS that predicts residential property prices across 44 cities in King County, Washington.
+The **House Price Prediction** project uses Machine Learning to predict the estimated price of a house based on different property characteristics.
 
-Overview
+This project uses the **Linear Regression Algorithm** to analyze housing data and predict house prices based on important features such as bedrooms, bathrooms, living area, lot size, floors, waterfront availability, house condition, construction year, renovation year, and city.
 
-This project serves a trained LinearRegression model (scikit-learn==1.6.1) through a clean, responsive web interface. Users can input property specifications and select a city from a dropdown menu to receive instant market price estimates.
+The main objective is to build a Machine Learning model that helps estimate house prices using historical housing data.
 
-Features
+## 🎯 Project Objectives
 
-• Interactive Web Interface: Clean, responsive form built with HTML5 and CSS3.
-• 13 Property Features: Accepts structural, spatial, condition, and location attributes.
-• Built-in City Encoding: Automatically maps 44 cities (from Algona to Yarrow Point) to their corresponding numerical encodings (0–43).
-• Input Persistence: Retains submitted form values after prediction for easy what-if comparisons.
-• Error Handling: Validates inputs and displays clear error messages if invalid values are submitted.
+- Analyze housing data using Python.
+- Perform data preprocessing and feature selection.
+- Convert categorical data into numerical values.
+- Train a Linear Regression model.
+- Predict house prices using input features.
+- Evaluate the model's performance.
 
-Tech Stack
+## 📂 Project Structure
 
-• Backend: Python, Flask
-• Machine Learning: scikit-learn (1.6.1), pandas, NumPy
-• Frontend: HTML5, CSS3 (Jinja2 templating)
+```text
+House-Price-Prediction/
+│
+├── house_price_prediction(1).csv
+├── house_price_predictions.pkl
+├── House_Price_Prediction.ipynb
+├── README.md
+└── requirements.txt
+```
 
-Project Structure
+## 📊 Dataset Information
 
-Show Code
-Download diagram SVG
+The dataset contains **4,600 records and 15 columns**.
 
-Input Features
+| Feature | Description |
+|---|---|
+| price | House selling price (target) |
+| bedrooms | Number of bedrooms |
+| bathrooms | Number of bathrooms |
+| sqft_living | Living area in square feet |
+| sqft_lot | Total lot area |
+| floors | Number of floors |
+| waterfront | Waterfront availability |
+| view | View rating |
+| condition | House condition |
+| sqft_above | Area above ground |
+| sqft_basement | Basement area |
+| yr_built | Year of construction |
+| yr_renovated | Year of renovation |
+| city | City where the house is located |
+| country | Country of the property |
 
-The model expects the following 13 features in exact order:
+**Target Variable:** `price`
 
-Feature	Type	Description
-bedrooms	Float / Int	Number of bedrooms
-bathrooms	Float	Number of bathrooms (supports increments like 1.5, 2.25)
-sqft_living	Float / Int	Total interior living area in square feet
-sqft_lot	Float / Int	Total lot size in square feet
-floors	Float	Number of floors (levels) in the house
-waterfront	Binary (0 or 1)	Whether the property overlooks a waterfront (0 = No, 1 = Yes)
-view	Int (0–4)	Quality rating of the property's view
-condition	Int (1–5)	Overall condition rating of the property
-sqft_above	Float / Int	Square footage of interior space above ground level
-sqft_basement	Float / Int	Square footage of the basement
-yr_built	Int	Year the property was originally constructed
-yr_renovated	Int	Year of last renovation (0 if never renovated)
-city	Categorical (0–43)	Encoded city ID mapped automatically from the city dropdown
+**Input Features:** 13 features used by the saved model.
 
+Note: The `country` column is present in the dataset but is not included in the saved model's input features.
 
-Supported Cities (CITY_MAPPING)
+## 🧠 Machine Learning Algorithm
 
-The application supports 44 cities mapped alphabetically from 0 to 43:
-Click to view full City-to-ID mapping
+### Linear Regression
 
-City	ID	City	ID	City	ID
-Algona	0	Inglewood-Finn Hill	15	Ravensdale	30
-Auburn	1	Issaquah	16	Redmond	31
-Beaux Arts Village	2	Kenmore	17	Renton	32
-Bellevue	3	Kent	18	Sammamish	33
-Black Diamond	4	Kirkland	19	SeaTac	34
-Bothell	5	Lake Forest Park	20	Seattle	35
-Burien	6	Maple Valley	21	Shoreline	36
-Carnation	7	Medina	22	Skykomish	37
-Clyde Hill	8	Mercer Island	23	Snoqualmie	38
-Covington	9	Milton	24	Snoqualmie Pass	39
-Des Moines	10	Newcastle	25	Tukwila	40
-Duvall	11	Normandy Park	26	Vashon	41
-Enumclaw	12	North Bend	27	Woodinville	42
-Fall City	13	Pacific	28	Yarrow Point	43
-Federal Way	14	Preston	29		
+Linear Regression is a supervised Machine Learning algorithm used to predict continuous numerical values.
+
+In this project, Linear Regression is used to predict house prices based on the relationship between property features and their selling prices.
+
+The model learns from historical housing data and estimates the price of a new house.
+
+## 🛠️ Technologies Used
+
+- **Python** – Programming language
+- **Pandas** – Data manipulation
+- **NumPy** – Numerical operations
+- **Matplotlib** – Data visualization
+- **Seaborn** – Statistical visualization
+- **Scikit-learn** – Machine Learning
+- **Joblib / Pickle** – Model serialization
+- **Google Colab / Jupyter Notebook** – Development environment
+
+## ⚙️ Project Workflow
+
+1. Import the required Python libraries.
+2. Load the housing dataset.
+3. Perform Exploratory Data Analysis (EDA).
+4. Check missing values and duplicate records.
+5. Perform categorical data encoding.
+6. Separate input features and target variable.
+7. Split the dataset into training and testing data.
+8. Train the Linear Regression model.
+9. Evaluate model performance.
+10. Save the trained model using Joblib.
+11. Use the saved model to predict house prices.
+
+## 📦 Installation
+
+Clone this repository:
+
+```bash
+git clone https://github.com/your-username/House-Price-Prediction.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd House-Price-Prediction
+```
+
+Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+## 🚀 Model Usage
+
+Load the saved Machine Learning model using Joblib:
+
+```python
+import joblib
+
+# Load the trained model
+model = joblib.load("house_price_predictions.pkl")
+
+print("House Price Prediction Model Loaded Successfully!")
+```
+
+The model expects 13 input features in the following order:
+
+```python
+features = [
+    "bedrooms",
+    "bathrooms",
+    "sqft_living",
+    "sqft_lot",
+    "floors",
+    "waterfront",
+    "view",
+    "condition",
+    "sqft_above",
+    "sqft_basement",
+    "yr_built",
+    "yr_renovated",
+    "city"
+]
+```
+
+**Important:** The city column must be converted into numerical values using exactly the same encoding and mapping used during model training. The original city-to-number mapping is not included in the uploaded model or dataset, so it must be recovered from the training notebook or preprocessing code before making predictions.
+
+## 💡 Example Applications
+
+- Real estate price estimation.
+- Property investment analysis.
+- Housing market analysis.
+- Estimated property valuation.
+- Real estate recommendation applications.
+
+## 🔮 Future Improvements
+
+- Develop a user-friendly web application using Flask.
+- Improve prediction accuracy through feature engineering.
+- Compare Linear Regression with other regression algorithms.
+- Add interactive data visualizations.
+- Deploy the model using cloud platforms.
+- Build a responsive frontend using HTML and CSS.
+
+## 👨‍💻 Author
+
+**Guniganti Kalyan**
+
+Machine Learning | Data Science | AI Engineer
+
+## ⭐ Conclusion
+
+This project demonstrates how Machine Learning can be used to predict house prices based on historical housing data.
+
+By implementing the Linear Regression algorithm, the project provides an approach to estimating property prices using multiple housing characteristics.
+
+---
+
+⭐ If you find this project useful, don't forget to give this repository a star!
